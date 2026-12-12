@@ -318,7 +318,6 @@ export default function Home() {
             <dl className="mt-12 space-y-6 text-sm">
               {[
                 ["Email", <a key="e" href={`mailto:${links.email}`} className="hover:text-accent">{links.email}</a>],
-                ["Phone", <a key="p" href={`tel:${links.phone.replace(/ /g, "")}`} className="hover:text-accent">{links.phone}</a>],
                 ["Based in", "Colombo, Sri Lanka"],
               ].map(([k, v]) => (
                 <div key={k}>

@@ -1,6 +1,5 @@
 export const links = {
   email: "Pragash1001@gmail.com",
-  phone: "+94 77 972 4396",
   linkedin: "https://www.linkedin.com/in/pragash-sasitharan/",
   github: "https://github.com/PPT1001",
   medium: "https://medium.com/@pragash1001",
