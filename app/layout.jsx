@@ -1,29 +1,21 @@
-import { Outfit } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-//Components
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-//Theme Provider
-import { ThemeProvider } from "@/components/ThemeProvider";
-
-const outfit = Outfit({ subsets: ["latin"] });
+const heading = Archivo({ subsets: ["latin"], weight: "900", variable: "--font-heading" });
+const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex" });
 
 export const metadata = {
-  title: "Pragash Sasitharan",
-  description: "Portfolio by Pragash Sasitharan using Next.js",
+  title: "Pragash Sasitharan — DevOps Engineer",
+  description:
+    "Associate DevOps Engineer at IFS. Cloud infrastructure, CI/CD automation and platform reliability. Colombo, Sri Lanka.",
 };
+
+export const viewport = { themeColor: "#252422" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressContentEditableWarning>
-      <body className={outfit.className}>
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <Header />
-          {children}
-          <Footer />
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={`${heading.variable} ${plex.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

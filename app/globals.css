@@ -1,106 +1,132 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 19% 16%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 19% 16%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 14.3% 4.1%;
-    --primary: 8 99% 67%;
-    --primary-foreground: 300 0% 100%;
-    --secondary: 240 19% 16%;
-    --secondary-foreground: 300 0% 100%;
-    --tertiary: 27 82% 98%;
-    --muted: 60 4.8% 95.9%;
-    --muted-foreground: 237 13% 40%;
-    --accent: 237 9% 96%;
-    --accent-foreground: 24 9.8% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 8 82% 92%;
-    --input: 8 82% 92%;
-    --ring: 9 99% 67%;
-    --radius: 0.5rem;
+@theme {
+  --color-ivory: #fffcf2;
+  --color-stone: #ccc5b9;
+  --color-mist: #e4e2dd;
+  --color-smoke: #403d39;
+  --color-ink: #252422;
+  --color-coal: #1c1c1c;
+  --color-accent: #8b5cf6;
+  --color-plum: #4c2f8f;
+  --font-sans: var(--font-heading), system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-ink text-ivory font-mono antialiased;
+}
+
+::selection {
+  @apply bg-accent text-ivory;
+}
+
+@utility display {
+  @apply font-sans font-black uppercase leading-[0.88] tracking-tighter;
+}
+@utility label {
+  @apply font-mono text-[11px] uppercase tracking-[0.3em];
+}
+
+@layer components {
+  .dots {
+    background-image: radial-gradient(rgb(0 0 0 / 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 
-  .dark {
-    --background: 237 22% 20%;
-    --foreground: 60 9.1% 97.8%;
-    --card: 240 19% 16%;
-    --card-foreground: 300 0% 100%;
-    --popover: 20 14.3% 4.1%;
-    --popover-foreground: 60 9.1% 97.8%;
-    --primary: 9 99% 67%;
-    --primary-foreground: 300 0% 100 %;
-    --secondary: 240 19% 16%;
-    --secondary-foreground: 300 0% 100%;
-    --tertiary: 237 22% 20%;
-    --muted: 12 6.5% 15.1%;
-    --muted-foreground: 237 13% 63%;
-    --accent: 240 19% 16%;
-    --accent-foreground: 300 0% 100%;
-    --destructive: 0 72.2% 50.6%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 237 22% 20%;
-    --input: 237 22% 40%;
-    --ring: 8 99% 67%;
-    --radius: 0.5rem;
+  /* corner-bracket button, same trick brewstacklabs uses */
+  .bracket {
+    --c: currentColor;
+    --s: 12px;
+    @apply label inline-flex items-center gap-3 px-8 py-4 transition-all duration-300;
+    background:
+      linear-gradient(var(--c) 0 0) top left / var(--s) 1px,
+      linear-gradient(var(--c) 0 0) top left / 1px var(--s),
+      linear-gradient(var(--c) 0 0) top right / var(--s) 1px,
+      linear-gradient(var(--c) 0 0) top right / 1px var(--s),
+      linear-gradient(var(--c) 0 0) bottom left / var(--s) 1px,
+      linear-gradient(var(--c) 0 0) bottom left / 1px var(--s),
+      linear-gradient(var(--c) 0 0) bottom right / var(--s) 1px,
+      linear-gradient(var(--c) 0 0) bottom right / 1px var(--s);
+    background-repeat: no-repeat;
+  }
+  .bracket:hover {
+    --s: 22px;
+    @apply text-accent px-10;
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.35em;
+    filter: blur(10px);
   }
-  body {
-    @apply bg-background text-foreground;
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes drift {
+  50% {
+    translate: 0 -16px;
   }
 }
 
-.h1 {
-  @apply text-6xl xl:text-[72px] xl:leading-[80px] tracking-[-2px] font-bold;
+@keyframes marquee {
+  to {
+    translate: -50%;
+  }
+}
+.marquee {
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
 }
 
-.h2 {
-  @apply text-4xl font-bold;
+.progress {
+  scale: 0 1;
 }
 
-.h3 {
-  @apply text-3xl font-bold;
+/* scroll-driven effects; browsers without support just show content */
+@supports (animation-timeline: view()) {
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 48px;
+    }
+  }
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+
+  @keyframes grow {
+    to {
+      scale: 1 1;
+    }
+  }
+  .progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
 }
 
-.h4 {
-  @apply text-2xl font-semibold;
-}
-
-.h5 {
-  @apply text-xl font-semibold;
-}
-
-.subtitle {
-  @apply text-muted-foreground text-lg mb-8 font-light;
-}
-
-.section-title {
-  @apply text-4xl font-bold relative w-max flex items-center justify-between gap-x-3 before:bg-dots_light before:dark:bg-dots_dark before:bg-no-repeat before:bg-center before:w-[24px] before:h-[24px];
-}
-
-.swiper-horizontal > .section-pagination-bullets .swiper-pagination-bullet,
-.swiper-pagination-horizontal.swiper-pagination-bullets
-  .swiper-pagination-bullet {
-  @apply bg-primary;
-}
-
-.no-visible-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.no-visible-scrollbar::-webkit-scrollbar {
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
